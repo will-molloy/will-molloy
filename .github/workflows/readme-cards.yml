@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HIDDEN_LANGS: ShaderLab,HLSL,HTML,TSQL,GLSL
+  HIDDEN_LANGS: ShaderLab,HLSL,GLSL,TSQL,HTML,CSS,SCSS,Shell,PowerShell,Dockerfile,Makefile,HCL,Nunjucks,TeX
 
 jobs:
   generate:
