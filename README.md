@@ -1,7 +1,6 @@
 # will-molloy
 
-[![build](https://github.com/will-molloy/will-molloy/workflows/build/badge.svg?event=push)](https://github.com/will-molloy/will-molloy/actions?query=workflow%3Abuild)
-[![codecov](https://codecov.io/gh/will-molloy/will-molloy/branch/main/graph/badge.svg)](https://codecov.io/gh/will-molloy/will-molloy)
+[![release](https://github.com/will-molloy/will-molloy/actions/workflows/release.yml/badge.svg)](https://github.com/will-molloy/will-molloy/actions/workflows/release.yml)
 
 ##
 
@@ -15,6 +14,6 @@
 [![github](https://img.shields.io/badge/-will--molloy-black?style=flat-square&logo=GitHub&logoColor=white&link=https://github.com/will-molloy/)](https://github.com/will-molloy/)
 [![linkedin](https://img.shields.io/badge/-willmolloy-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://linkedin.com/in/willmolloy/)](https://linkedin.com/in/willmolloy/)
 
-<!-- 
+<!--
 hello
 -->
