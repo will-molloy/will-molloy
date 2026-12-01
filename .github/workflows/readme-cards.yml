@@ -10,6 +10,9 @@ concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
 
+env:
+  HIDDEN_LANGS: ShaderLab,HLSL,HTML,TSQL,GLSL
+
 jobs:
   generate:
     runs-on: ubuntu-slim
@@ -31,7 +34,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=will-molloy&layout=compact&hide=ShaderLab,HLSL,HTML,TSQL,GLSL&langs_count=5&theme=dark&hide_border=true
+          options: username=will-molloy&layout=compact&hide=${{ env.HIDDEN_LANGS }}&langs_count=6&theme=dark&hide_border=true
           path: cards/top-langs.svg
           token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
