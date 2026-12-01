@@ -1,0 +1,45 @@
+name: readme-cards
+run-name: readme-cards by @${{ github.actor }}
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=will-molloy&count_private=true&include_all_commits=true&show_icons=true&theme=dark&hide_border=true
+          path: cards/stats.svg
+          token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=will-molloy&layout=compact&hide=ShaderLab,HLSL,HTML,TSQL,GLSL&langs_count=5&theme=dark&hide_border=true
+          path: cards/top-langs.svg
+          token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Publish cards to the stats branch
+        run: |
+          git switch --orphan stats
+          git add cards/*.svg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: update readme cards"
+          git push --force origin stats
