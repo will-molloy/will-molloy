@@ -29,14 +29,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
-
       - name: Generate stats card
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
           options: username=${{ github.repository_owner }}&count_private=true&include_all_commits=true&show_icons=true&${{ env.CARD_STYLE }}
-          path: cards/stats.svg
+          path: readme-stats/stats.svg
           token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
@@ -45,14 +43,13 @@ jobs:
         with:
           card: top-langs
           options: username=${{ github.repository_owner }}&layout=compact&hide=${{ env.HIDDEN_LANGS }}&langs_count=${{ env.LANGS_COUNT }}&${{ env.LANGS_WEIGHT }}&exclude_repo=${{ env.MIRROR_REPOS }}&${{ env.CARD_STYLE }}
-          path: cards/top-langs.svg
+          path: readme-stats/top-langs.svg
           token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
       - name: Publish cards to the readme-stats branch
-        run: |
-          git switch --orphan readme-stats
-          git add cards/*.svg
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "chore: update readme cards"
-          git push --force origin readme-stats
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          publish_branch: readme-stats
+          publish_dir: ./readme-stats
+          github_token: ${{ secrets.GITHUB_TOKEN }}
