@@ -13,6 +13,8 @@ concurrency:
 env:
   CARD_STYLE: theme=dark&hide_border=true&disable_animations=true
   LANGS_COUNT: 6
+  LANGS_WEIGHT: size_weight=0.5&count_weight=0
+  MIRROR_REPOS: coding-practice-java
   HIDDEN_LANGS: >-
     HTML,CSS,SCSS,Sass,Less,
     Shell,PowerShell,Batchfile,
@@ -42,7 +44,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&hide=${{ env.HIDDEN_LANGS }}&langs_count=${{ env.LANGS_COUNT }}&${{ env.CARD_STYLE }}
+          options: username=${{ github.repository_owner }}&layout=compact&hide=${{ env.HIDDEN_LANGS }}&langs_count=${{ env.LANGS_COUNT }}&${{ env.LANGS_WEIGHT }}&exclude_repo=${{ env.MIRROR_REPOS }}&${{ env.CARD_STYLE }}
           path: cards/top-langs.svg
           token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
