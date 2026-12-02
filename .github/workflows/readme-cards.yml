@@ -3,7 +3,7 @@ run-name: readme-cards by @${{ github.actor }}
 
 on:
   schedule:
-    - cron: "0 0 * * 1"
+    - cron: "0 0 * * 0" # weekly, Sunday 00:00 UTC
   workflow_dispatch:
 
 concurrency:
