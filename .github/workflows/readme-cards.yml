@@ -11,7 +11,15 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HIDDEN_LANGS: ShaderLab,HLSL,GLSL,TSQL,HTML,CSS,SCSS,Shell,PowerShell,Dockerfile,Makefile,HCL,Nunjucks,TeX
+  CARD_STYLE: theme=dark&hide_border=true
+  LANGS_COUNT: 6
+  HIDDEN_LANGS: >-
+    HTML,CSS,SCSS,Sass,Less,
+    Shell,PowerShell,Batchfile,
+    Dockerfile,Makefile,CMake,Starlark,Nix,HCL,
+    Jupyter Notebook,TeX,
+    Nunjucks,Handlebars,EJS,Pug,
+    ShaderLab,HLSL,GLSL,TSQL,PLpgSQL
 
 jobs:
   generate:
@@ -25,7 +33,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=will-molloy&count_private=true&include_all_commits=true&show_icons=true&theme=dark&hide_border=true
+          options: username=${{ github.repository_owner }}&count_private=true&include_all_commits=true&show_icons=true&${{ env.CARD_STYLE }}
           path: cards/stats.svg
           token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
@@ -34,7 +42,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=will-molloy&layout=compact&hide=${{ env.HIDDEN_LANGS }}&langs_count=6&theme=dark&hide_border=true
+          options: username=${{ github.repository_owner }}&layout=compact&hide=${{ env.HIDDEN_LANGS }}&langs_count=${{ env.LANGS_COUNT }}&${{ env.CARD_STYLE }}
           path: cards/top-langs.svg
           token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
