@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CARD_STYLE: theme=dark&hide_border=true
+  CARD_STYLE: theme=dark&hide_border=true&disable_animations=true
   LANGS_COUNT: 6
   HIDDEN_LANGS: >-
     HTML,CSS,SCSS,Sass,Less,
