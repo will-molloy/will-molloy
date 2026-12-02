@@ -1,5 +1,5 @@
-name: readme-cards
-run-name: readme-cards by @${{ github.actor }}
+name: readme-stats
+run-name: readme-stats by @${{ github.actor }}
 
 on:
   schedule:
@@ -49,10 +49,10 @@ jobs:
           token: ${{ secrets.README_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
-      - name: Publish cards to the stats branch
+      - name: Publish cards to the readme-stats branch
         run: |
-          git switch --orphan stats
+          git switch --orphan readme-stats
           git add cards/*.svg
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "chore: update readme cards"
-          git push --force origin stats
+          git push --force origin readme-stats

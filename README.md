@@ -5,8 +5,8 @@
 ##
 
 <div>
-  <img height="170" align="left" src="https://raw.githubusercontent.com/will-molloy/will-molloy/stats/cards/stats.svg" />
-  <img src="https://raw.githubusercontent.com/will-molloy/will-molloy/stats/cards/top-langs.svg" />
+  <img height="170" align="left" src="https://raw.githubusercontent.com/will-molloy/will-molloy/readme-stats/cards/stats.svg" />
+  <img src="https://raw.githubusercontent.com/will-molloy/will-molloy/readme-stats/cards/top-langs.svg" />
 </div>
 
 ##
