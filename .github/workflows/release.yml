@@ -29,13 +29,18 @@ jobs:
     if: needs.release.outputs.release_created == 'true'
     runs-on: ubuntu-slim
     permissions:
-      contents: write
+      contents: read
+      deployments: write
     steps:
       - uses: actions/checkout@v7
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+      # https://github.com/cloudflare/wrangler-action
+      # https://developers.cloudflare.com/workers/wrangler/commands/#pages
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
         with:
-          publish_branch: gh-pages
-          publish_dir: ./site
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: |
+            pages deploy ./site --project-name=will-site
