@@ -76,6 +76,67 @@
         --grass-front: #4c8b3c;
       }
 
+      .background[data-time="day"] {
+        --sky-top: #5d9fd8;
+        --sky-middle: #9cc8ec;
+        --haze: #dbe9f1;
+        --ridge-far: #9db8ca;
+        --ridge-middle: #84a5b8;
+        --ridge-near: #64907f;
+        --field-top: #96cb6c;
+        --field-middle: #63aa44;
+        --field-bottom: #3d8234;
+        --grass-back: #8dc664;
+        --grass-mid: #6eb34b;
+        --grass-front: #4f973a;
+      }
+
+      .background[data-time="evening"] {
+        --sky-top: #e6a466;
+        --sky-middle: #f3cd92;
+        --haze: #ece0c2;
+        --ridge-far: #b3b1b2;
+        --ridge-middle: #9a9c9f;
+        --ridge-near: #77866c;
+        --field-top: #a8c160;
+        --field-middle: #74993e;
+        --field-bottom: #4a6f2d;
+        --grass-back: #a0bf5a;
+        --grass-mid: #7ea245;
+        --grass-front: #5a8132;
+      }
+
+      .background[data-time="sunset"] {
+        --sky-top: #4b4f8f;
+        --sky-middle: #d9767a;
+        --haze: #f2b47e;
+        --ridge-far: #9a7387;
+        --ridge-middle: #7a5d78;
+        --ridge-near: #544a5c;
+        --field-top: #6f7a49;
+        --field-middle: #4e6237;
+        --field-bottom: #33452a;
+        --grass-back: #6b7c47;
+        --grass-mid: #556839;
+        --grass-front: #3c4f2f;
+      }
+
+      .background[data-time="night"] {
+        --sky-top: #070d22;
+        --sky-middle: #141f40;
+        --haze: #2a3a5c;
+        --mist: #1f2b45;
+        --ridge-far: #26334f;
+        --ridge-middle: #1e2a43;
+        --ridge-near: #18242d;
+        --field-top: #182e29;
+        --field-middle: #182e29;
+        --field-bottom: #182e29;
+        --grass-back: #22403a;
+        --grass-mid: #29493f;
+        --grass-front: #305345;
+      }
+
       .sky-top {
         stop-color: var(--sky-top);
       }
@@ -126,6 +187,14 @@
 
       .grass-front {
         fill: var(--grass-front);
+      }
+
+      .night-sky {
+        display: none;
+      }
+
+      .background[data-time="night"] .night-sky {
+        display: inline;
       }
 
       .scenery {
@@ -225,6 +294,9 @@
           </filter>
         </defs>
         <rect x="-1000" width="3600" height="900" fill="url(#sky)" />
+        <g class="night-sky">
+          <path id="stars" fill="#e8ecf5" />
+        </g>
         <g filter="url(#far)">
           <path class="ridge-far" d="M-1000 900L-1000 233L-986 232L-972 233L-958 235L-944 233L-930 237L-916 241L-902 242L-887 241L-873 239L-859 238L-845 241L-831 240L-817 242L-803 243L-789 242L-775 245L-761 245L-747 242L-733 243L-719 246L-705 242L-691 240L-677 240L-662 240L-648 241L-634 238L-620 241L-606 242L-592 242L-578 247L-564 249L-550 253L-536 255L-522 257L-508 260L-494 263L-480 263L-466 262L-452 263L-437 260L-423 265L-409 271L-395 275L-381 278L-367 281L-353 283L-339 286L-325 287L-311 289L-297 292L-283 295L-269 295L-255 298L-241 302L-227 303L-212 303L-198 306L-184 308L-170 315L-156 318L-142 319L-128 324L-114 325L-100 330L-77 332L-55 328L-32 331L-10 325L13 318L35 315L58 308L80 306L103 301L125 290L148 291L170 283L193 283L215 279L238 284L260 281L283 286L305 285L328 282L350 280L373 275L395 275L418 282L440 286L463 281L485 285L508 294L530 294L553 298L575 296L598 295L620 296L643 305L665 307L688 305L710 312L733 309L755 302L778 310L800 309L823 309L845 309L868 313L890 313L913 320L935 326L958 329L980 325L1003 314L1025 305L1048 298L1070 284L1093 281L1115 269L1138 268L1160 268L1183 266L1205 258L1228 250L1250 243L1273 243L1295 247L1318 237L1340 235L1363 233L1385 238L1408 246L1430 247L1453 246L1475 253L1498 247L1520 245L1543 247L1565 248L1588 257L1610 268L1633 274L1655 280L1678 279L1700 285L1714 283L1728 281L1742 281L1756 283L1770 284L1784 287L1798 286L1813 285L1827 280L1841 277L1855 276L1869 272L1883 274L1897 274L1911 271L1925 272L1939 274L1953 276L1967 273L1981 273L1995 275L2009 278L2023 281L2038 282L2052 284L2066 288L2080 287L2094 286L2108 289L2122 287L2136 285L2150 285L2164 288L2178 289L2192 287L2206 285L2220 284L2234 283L2248 282L2263 282L2277 281L2291 278L2305 279L2319 276L2333 275L2347 274L2361 278L2375 279L2389 277L2403 280L2417 283L2431 288L2445 290L2459 295L2473 296L2488 297L2502 299L2516 300L2530 301L2544 302L2558 302L2572 302L2586 302L2600 302L2600 900Z" />
           <rect x="-1100" y="300" width="3800" height="400" fill="url(#mist)" />
@@ -277,6 +349,34 @@
           document.getElementById("grass-back").setAttribute("d", grass(225, 220, 380, 5));
           document.getElementById("grass-mid").setAttribute("d", grass(180, 200, 430, 8));
           document.getElementById("grass-front").setAttribute("d", grass(113, 100, 280, 11));
+
+          // Match the scenery to the visitor's time of day
+          const timesOfDay = [
+            { until: 5, name: "night" },
+            { until: 10, name: "morning" },
+            { until: 16, name: "day" },
+            { until: 18, name: "evening" },
+            { until: 20, name: "sunset" },
+            { until: 24, name: "night" },
+          ];
+          const hour = new Date().getHours();
+          const timeOfDay = new URLSearchParams(location.search).get("time") ?? timesOfDay.find(({ until }) => hour < until).name;
+          document.querySelector(".background").dataset.time = timeOfDay;
+
+          if (timeOfDay === "night") {
+            const star = () => {
+              const centreX = randomBetween(left, right);
+              const centreY = randomBetween(0, 420);
+              const radius = round(randomBetween(6, 16)) / 10;
+              return (
+                `M${round(centreX - radius)} ${round(centreY)}` +
+                `a${radius} ${radius} 0 1 0 ${radius * 2} 0` +
+                `a${radius} ${radius} 0 1 0 ${-radius * 2} 0`
+              );
+            };
+
+            document.getElementById("stars").setAttribute("d", Array.from({ length: 300 }, star).join(""));
+          }
         })();
       </script>
       <div class="main">
