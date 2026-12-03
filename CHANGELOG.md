@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/will-molloy/will-molloy/compare/v1.2.0...v1.2.1) (2026-12-03)
+
+
+### 🐛 Bug Fixes
+
+* allow the Cloudflare RUM beacon in the Content-Security-Policy ([#212](https://github.com/will-molloy/will-molloy/issues/212)) ([a232033](https://github.com/will-molloy/will-molloy/commit/a232033aa3f0015de589ff0fd828528a62fee6c7))
+
 ## [1.2.0](https://github.com/will-molloy/will-molloy/compare/v1.1.0...v1.2.0) (2026-12-03)
 
 
