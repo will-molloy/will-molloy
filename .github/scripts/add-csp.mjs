@@ -11,9 +11,11 @@ const hashes = (tag) =>
 
 const policy = [
   "default-src 'none'",
-  `script-src ${hashes("script")}`,
+  // Cloudflare RUM injects its beacon, which reports to /cdn-cgi/rum
+  `script-src ${hashes("script")} https://static.cloudflareinsights.com`,
   `style-src ${hashes("style")}`,
   "img-src 'self'",
+  "connect-src 'self'",
   "font-src data:",
   "base-uri 'none'",
   "form-action 'none'",
