@@ -34,6 +34,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Add the Content-Security-Policy
+        run: node .github/scripts/add-csp.mjs
+
       # https://github.com/cloudflare/wrangler-action
       # https://developers.cloudflare.com/workers/wrangler/commands/#pages
       - name: Deploy to Cloudflare
