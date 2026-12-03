@@ -55,22 +55,88 @@
         height: 100vh;
         height: 100dvh;
         width: 100%;
-        background-color: #ccc;
-        background-image: url("background-wide.jpg");
-        background-image: image-set(url("background-wide.avif") type("image/avif"), url("background-wide.jpg") type("image/jpeg"));
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: cover;
+        position: relative;
+        overflow: hidden;
+        background-color: var(--haze);
+        --mist: var(--haze);
       }
 
-      @media (orientation: portrait) {
-        .background {
-          background-image: url("background-narrow.jpg");
-          background-image: image-set(url("background-narrow.avif") type("image/avif"), url("background-narrow.jpg") type("image/jpeg"));
-        }
+      .background[data-time="morning"] {
+        --sky-top: #efbf9c;
+        --sky-middle: #f7dcc3;
+        --haze: #d3e0dc;
+        --ridge-far: #a7bec4;
+        --ridge-middle: #90afb5;
+        --ridge-near: #6f9590;
+        --field-top: #8fbf6c;
+        --field-middle: #5c9c45;
+        --field-bottom: #3a7633;
+        --grass-back: #86b866;
+        --grass-mid: #6aa64e;
+        --grass-front: #4c8b3c;
+      }
+
+      .sky-top {
+        stop-color: var(--sky-top);
+      }
+
+      .sky-middle {
+        stop-color: var(--sky-middle);
+      }
+
+      .haze {
+        stop-color: var(--haze);
+      }
+
+      .mist {
+        stop-color: var(--mist);
+      }
+
+      .field-top {
+        stop-color: var(--field-top);
+      }
+
+      .field-middle {
+        stop-color: var(--field-middle);
+      }
+
+      .field-bottom {
+        stop-color: var(--field-bottom);
+      }
+
+      .ridge-far {
+        fill: var(--ridge-far);
+      }
+
+      .ridge-middle {
+        fill: var(--ridge-middle);
+      }
+
+      .ridge-near {
+        fill: var(--ridge-near);
+      }
+
+      .grass-back {
+        fill: var(--grass-back);
+      }
+
+      .grass-mid {
+        fill: var(--grass-mid);
+      }
+
+      .grass-front {
+        fill: var(--grass-front);
+      }
+
+      .scenery {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
       }
 
       .main {
+        position: relative;
         padding: 6vmin;
         display: flex;
         flex-direction: column;
@@ -94,7 +160,7 @@
         border-radius: 50%;
       }
 
-      svg {
+      .links svg {
         width: calc(50px + 1.5vmin);
         padding: 1vmin;
         fill: none;
@@ -133,7 +199,86 @@
     </style>
   </head>
   <body>
-    <div class="background">
+    <div class="background" data-time="morning">
+      <svg class="scenery" viewBox="-1000 0 3600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop offset="0" class="sky-top" />
+            <stop offset=".32" class="sky-middle" />
+            <stop offset=".6" class="haze" />
+          </linearGradient>
+          <linearGradient id="mist" x2="0" y2="1">
+            <stop offset="0" class="mist" stop-opacity="0" />
+            <stop offset="1" class="mist" stop-opacity=".9" />
+          </linearGradient>
+          <linearGradient id="field" x2="0" y2="1">
+            <stop offset="0" class="field-top" stop-opacity="0" />
+            <stop offset=".18" class="field-top" />
+            <stop offset=".6" class="field-middle" />
+            <stop offset="1" class="field-bottom" />
+          </linearGradient>
+          <filter id="far" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="5" /></filter>
+          <filter id="near" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
+          <filter id="grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".8" stitchTiles="stitch" />
+            <feColorMatrix values="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1" />
+          </filter>
+        </defs>
+        <rect x="-1000" width="3600" height="900" fill="url(#sky)" />
+        <g filter="url(#far)">
+          <path class="ridge-far" d="M-1000 900L-1000 233L-986 232L-972 233L-958 235L-944 233L-930 237L-916 241L-902 242L-887 241L-873 239L-859 238L-845 241L-831 240L-817 242L-803 243L-789 242L-775 245L-761 245L-747 242L-733 243L-719 246L-705 242L-691 240L-677 240L-662 240L-648 241L-634 238L-620 241L-606 242L-592 242L-578 247L-564 249L-550 253L-536 255L-522 257L-508 260L-494 263L-480 263L-466 262L-452 263L-437 260L-423 265L-409 271L-395 275L-381 278L-367 281L-353 283L-339 286L-325 287L-311 289L-297 292L-283 295L-269 295L-255 298L-241 302L-227 303L-212 303L-198 306L-184 308L-170 315L-156 318L-142 319L-128 324L-114 325L-100 330L-77 332L-55 328L-32 331L-10 325L13 318L35 315L58 308L80 306L103 301L125 290L148 291L170 283L193 283L215 279L238 284L260 281L283 286L305 285L328 282L350 280L373 275L395 275L418 282L440 286L463 281L485 285L508 294L530 294L553 298L575 296L598 295L620 296L643 305L665 307L688 305L710 312L733 309L755 302L778 310L800 309L823 309L845 309L868 313L890 313L913 320L935 326L958 329L980 325L1003 314L1025 305L1048 298L1070 284L1093 281L1115 269L1138 268L1160 268L1183 266L1205 258L1228 250L1250 243L1273 243L1295 247L1318 237L1340 235L1363 233L1385 238L1408 246L1430 247L1453 246L1475 253L1498 247L1520 245L1543 247L1565 248L1588 257L1610 268L1633 274L1655 280L1678 279L1700 285L1714 283L1728 281L1742 281L1756 283L1770 284L1784 287L1798 286L1813 285L1827 280L1841 277L1855 276L1869 272L1883 274L1897 274L1911 271L1925 272L1939 274L1953 276L1967 273L1981 273L1995 275L2009 278L2023 281L2038 282L2052 284L2066 288L2080 287L2094 286L2108 289L2122 287L2136 285L2150 285L2164 288L2178 289L2192 287L2206 285L2220 284L2234 283L2248 282L2263 282L2277 281L2291 278L2305 279L2319 276L2333 275L2347 274L2361 278L2375 279L2389 277L2403 280L2417 283L2431 288L2445 290L2459 295L2473 296L2488 297L2502 299L2516 300L2530 301L2544 302L2558 302L2572 302L2586 302L2600 302L2600 900Z" />
+          <rect x="-1100" y="300" width="3800" height="400" fill="url(#mist)" />
+          <path class="ridge-middle" d="M-1000 900L-1000 379L-986 381L-972 383L-958 386L-944 387L-930 390L-916 390L-902 395L-887 397L-873 401L-859 402L-845 402L-831 401L-817 404L-803 403L-789 403L-775 399L-761 400L-747 401L-733 404L-719 405L-705 403L-691 401L-677 399L-662 400L-648 399L-634 398L-620 394L-606 394L-592 392L-578 394L-564 392L-550 387L-536 386L-522 386L-508 389L-494 391L-480 394L-466 395L-452 394L-437 396L-423 395L-409 395L-395 394L-381 397L-367 398L-353 400L-339 400L-325 399L-311 400L-297 403L-283 404L-269 401L-255 403L-241 402L-227 405L-212 406L-198 408L-184 408L-170 411L-156 411L-142 415L-128 414L-114 416L-100 416L-77 415L-55 423L-32 433L-10 441L13 444L35 451L58 452L80 447L103 446L125 449L148 448L170 444L193 445L215 436L238 435L260 434L283 440L305 441L328 435L350 437L373 437L395 435L418 437L440 439L463 433L485 432L508 420L530 413L553 409L575 406L598 403L620 398L643 400L665 402L688 402L710 406L733 405L755 405L778 408L800 412L823 402L845 399L868 401L890 400L913 405L935 405L958 403L980 400L1003 405L1025 409L1048 405L1070 406L1093 402L1115 392L1138 388L1160 387L1183 383L1205 387L1228 383L1250 379L1273 373L1295 370L1318 365L1340 367L1363 376L1385 386L1408 394L1430 393L1453 393L1475 395L1498 393L1520 398L1543 400L1565 396L1588 406L1610 410L1633 416L1655 418L1678 427L1700 441L1714 442L1728 444L1742 446L1756 449L1770 449L1784 450L1798 450L1813 450L1827 447L1841 445L1855 442L1869 443L1883 444L1897 441L1911 442L1925 444L1939 444L1953 444L1967 445L1981 449L1995 450L2009 452L2023 452L2038 450L2052 455L2066 457L2080 456L2094 457L2108 455L2122 455L2136 456L2150 454L2164 452L2178 451L2192 449L2206 450L2220 449L2234 445L2248 445L2263 444L2277 443L2291 443L2305 447L2319 448L2333 450L2347 448L2361 449L2375 449L2389 448L2403 448L2417 447L2431 448L2445 446L2459 447L2473 447L2488 451L2502 452L2516 450L2530 449L2544 447L2558 443L2572 441L2586 439L2600 435L2600 900Z" />
+          <rect x="-1100" y="420" width="3800" height="280" fill="url(#mist)" />
+          <path class="ridge-near" d="M-1000 900L-1000 538L-986 539L-972 539L-958 540L-944 542L-930 542L-916 541L-902 541L-887 542L-873 542L-859 543L-845 543L-831 542L-817 542L-803 541L-789 540L-775 538L-761 538L-747 540L-733 541L-719 541L-705 541L-691 540L-677 539L-662 539L-648 540L-634 541L-620 542L-606 545L-592 546L-578 545L-564 545L-550 546L-536 547L-522 547L-508 547L-494 547L-480 547L-466 546L-452 544L-437 544L-423 544L-409 545L-395 546L-381 549L-367 550L-353 551L-339 549L-325 550L-311 549L-297 549L-283 548L-269 548L-255 549L-241 548L-227 548L-212 546L-198 546L-184 545L-170 545L-156 546L-142 546L-128 548L-114 548L-100 546L-77 545L-55 545L-32 547L-10 550L13 544L35 544L58 548L80 545L103 547L125 547L148 546L170 552L193 551L215 550L238 548L260 548L283 550L305 550L328 547L350 539L373 538L395 546L418 547L440 547L463 551L485 548L508 552L530 550L553 549L575 544L598 541L620 544L643 540L665 541L688 541L710 536L733 537L755 533L778 527L800 528L823 531L845 531L868 530L890 523L913 519L935 516L958 514L980 514L1003 511L1025 508L1048 507L1070 511L1093 511L1115 518L1138 522L1160 526L1183 533L1205 534L1228 537L1250 532L1273 532L1295 533L1318 533L1340 525L1363 527L1385 522L1408 525L1430 529L1453 530L1475 524L1498 520L1520 517L1543 523L1565 527L1588 531L1610 531L1633 536L1655 536L1678 531L1700 532L1714 532L1728 534L1742 536L1756 536L1770 537L1784 537L1798 536L1813 535L1827 537L1841 539L1855 542L1869 543L1883 544L1897 546L1911 545L1925 546L1939 545L1953 546L1967 546L1981 546L1995 545L2009 544L2023 543L2038 541L2052 542L2066 543L2080 542L2094 543L2108 543L2122 544L2136 543L2150 544L2164 543L2178 541L2192 539L2206 538L2220 539L2234 538L2248 538L2263 537L2277 538L2291 537L2305 536L2319 536L2333 537L2347 537L2361 537L2375 537L2389 538L2403 539L2417 539L2431 540L2445 540L2459 540L2473 539L2488 538L2502 540L2516 541L2530 540L2544 541L2558 540L2572 539L2586 538L2600 539L2600 900Z" />
+        </g>
+        <rect x="-1100" y="520" width="3800" height="480" fill="url(#field)" />
+        <g filter="url(#near)">
+          <path id="grass-back" class="grass-back" />
+        </g>
+        <path id="grass-mid" class="grass-mid" />
+        <path id="grass-front" class="grass-front" />
+        <rect x="-1000" width="3600" height="900" filter="url(#grain)" opacity=".05" />
+      </svg>
+      <script>
+        // Grow the grass differently each time
+        (() => {
+          const left = -1000;
+          const right = 2600;
+          const ground = 900;
+
+          const round = Math.round;
+          const randomBetween = (min, max) => min + Math.random() * (max - min);
+
+          const blade = (minHeight, maxHeight, baseWidth) => {
+            const centre = randomBetween(left - 20, right + 20);
+            const height = minHeight + Math.random() ** 1.8 * (maxHeight - minHeight);
+            const lean = randomBetween(-0.15, 0.15) * height;
+            const halfWidth = baseWidth * randomBetween(0.6, 1.4);
+
+            const baseLeft = round(centre - halfWidth);
+            const baseRight = round(centre + halfWidth);
+            const bendLeft = round(centre - halfWidth * 0.3 + lean * 0.3);
+            const bendRight = round(centre + halfWidth * 0.3 + lean * 0.3);
+            const bendHeight = round(ground - height * 0.6);
+            const tipX = round(centre + lean);
+            const tipY = round(ground - height);
+
+            return (
+              `M${baseLeft} ${ground}` +
+              `Q${bendLeft} ${bendHeight} ${tipX} ${tipY}` +
+              `Q${bendRight} ${bendHeight} ${baseRight} ${ground}Z`
+            );
+          };
+
+          const grass = (count, minHeight, maxHeight, baseWidth) =>
+            Array.from({ length: count }, () => blade(minHeight, maxHeight, baseWidth)).join("");
+
+          document.getElementById("grass-back").setAttribute("d", grass(225, 220, 380, 5));
+          document.getElementById("grass-mid").setAttribute("d", grass(180, 200, 430, 8));
+          document.getElementById("grass-front").setAttribute("d", grass(113, 100, 280, 11));
+        })();
+      </script>
       <div class="main">
         <h1>Will Molloy</h1>
         <p>Software Engineer</p>
