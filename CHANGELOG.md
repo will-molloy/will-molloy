@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.2.0](https://github.com/will-molloy/will-molloy/compare/v1.1.0...v1.2.0) (2026-12-03)
+
+
+### ✨ Features
+
+* change the scenery with the visitor's time of day ([c233b9d](https://github.com/will-molloy/will-molloy/commit/c233b9d2a0010cc046b2c6b04d616824320afe04))
+* enlarge the link logos with the viewBox ([12e4f44](https://github.com/will-molloy/will-molloy/commit/12e4f44b75713385c2c1dafe7214c2e3d6dc11ea))
+* generate the background scenery and change it with the time of day ([#209](https://github.com/will-molloy/will-molloy/issues/209)) ([6e124a2](https://github.com/will-molloy/will-molloy/commit/6e124a29242f4a419ae88b41c7f8118dcdcbc5b9))
+* replace the background photos with a generated SVG landscape ([f3af365](https://github.com/will-molloy/will-molloy/commit/f3af3652404f74329d51939eb24b8853f1187b6e))
+* send security headers from Cloudflare Pages ([e09b2a1](https://github.com/will-molloy/will-molloy/commit/e09b2a10fb971a0ab811e36512c225af611eff4c))
+
+
+### ⚡ Performance
+
+* inline the Lato font as a data URL ([25aff54](https://github.com/will-molloy/will-molloy/commit/25aff54b4082108c4d9608e604c2b550a974b10f))
+
+
+### 👷 CI
+
+* deploy to Cloudflare Pages instead of GitHub Pages ([c5c1118](https://github.com/will-molloy/will-molloy/commit/c5c111833ae9abc5ce225923e9683a8dad698ba1))
+* deploy to Cloudflare Pages with security headers ([#210](https://github.com/will-molloy/will-molloy/issues/210)) ([6c09bdd](https://github.com/will-molloy/will-molloy/commit/6c09bddd3ae3c6c5f2ac8ab653d2678a4a541b6b))
+* disable the README card animations ([c7a0045](https://github.com/will-molloy/will-molloy/commit/c7a0045114b26039522af48c362b6c986d1f9f8c))
+* generate the README stats cards weekly onto a stats branch ([#207](https://github.com/will-molloy/will-molloy/issues/207)) ([290e749](https://github.com/will-molloy/will-molloy/commit/290e749fd4709d6f94d56023d7caf6415cdd4b30))
+* keep the readme-stats branch history and flatten its files ([e0be120](https://github.com/will-molloy/will-molloy/commit/e0be120641a43d39fc0724e2cecea98e88249861))
+* rename the README cards workflow and branch to readme-stats ([40c8c7b](https://github.com/will-molloy/will-molloy/commit/40c8c7b543d3bb7bdcdd1aa395f37789a13e4bb2))
+* weight the top languages by size and exclude mirror repos ([ada4f1c](https://github.com/will-molloy/will-molloy/commit/ada4f1c806184fe78fd5151758bc54f3282f3ef0))
+
 ## [1.1.0](https://github.com/will-molloy/will-molloy/compare/v1.0.1...v1.1.0) (2026-12-01)
 
 
