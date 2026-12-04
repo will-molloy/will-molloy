@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.2.2](https://github.com/will-molloy/will-molloy/compare/v1.2.1...v1.2.2) (2026-12-04)
+
+
+### 🐛 Bug Fixes
+
+* allow the RUM beacon to report to cloudflareinsights.com ([8464798](https://github.com/will-molloy/will-molloy/commit/8464798798572a8aaaa2ccc9af7995f9cac6d9cd))
+
+
+### ♻️ Refactoring
+
+* build the Content-Security-Policy in a shared module ([7f282bd](https://github.com/will-molloy/will-molloy/commit/7f282bd2f8a86c5d032a0f6064868499aac0aa83))
+
+
+### ✅ Tests
+
+* report each mismatched header and check the CSP separately ([b2daa1a](https://github.com/will-molloy/will-molloy/commit/b2daa1aa1d28bfce9aacff05a7c9d18a618d717a))
+* smoke test production with Playwright after each release ([c6baa0e](https://github.com/will-molloy/will-molloy/commit/c6baa0e8fd90d7ef3854f4a7b36137816174a6a2))
+* smoke test production with Playwright after each release ([#214](https://github.com/will-molloy/will-molloy/issues/214)) ([1a9ed66](https://github.com/will-molloy/will-molloy/commit/1a9ed66d94e5efc6ef432399e9f56aa958683089))
+* summarise the smoke test results in the job summary ([ddc91d3](https://github.com/will-molloy/will-molloy/commit/ddc91d37fc5d8c9a65aa2167546ec2969008d30c))
+
+
+### 👷 CI
+
+* group JS dependency updates in Renovate ([3ea658a](https://github.com/will-molloy/will-molloy/commit/3ea658a7d5455af2eb0f52853cd344fbb462c547))
+* rename tests/ to e2e-tests/ so Renovate updates its dependencies ([#216](https://github.com/will-molloy/will-molloy/issues/216)) ([fa0cef4](https://github.com/will-molloy/will-molloy/commit/fa0cef41fed3cffbf02c88c8218537433fdc682d))
+
 ## [1.2.1](https://github.com/will-molloy/will-molloy/compare/v1.2.0...v1.2.1) (2026-12-03)
 
 
