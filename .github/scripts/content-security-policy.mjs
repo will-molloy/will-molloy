@@ -9,11 +9,11 @@ const hashes = (html, tag) =>
 export const contentSecurityPolicy = (html) =>
   [
     "default-src 'none'",
-    // Cloudflare RUM injects its beacon, which reports to /cdn-cgi/rum
+    // Cloudflare RUM injects its beacon, which reports to /cdn-cgi/rum on both origins
     `script-src ${hashes(html, "script")} https://static.cloudflareinsights.com`,
     `style-src ${hashes(html, "style")}`,
     "img-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://cloudflareinsights.com",
     "font-src data:",
     "base-uri 'none'",
     "form-action 'none'",
