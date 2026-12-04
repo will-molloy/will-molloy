@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

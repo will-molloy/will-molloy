@@ -1,2 +1,6 @@
 .DS_Store
 .idea/
+/tests/node_modules/
+/tests/playwright-report/
+/tests/results.json
+/tests/test-results/
