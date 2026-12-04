@@ -74,6 +74,10 @@ jobs:
       - name: Test production
         run: pnpm test
 
+      - name: Summarise the results
+        if: ${{ !cancelled() }}
+        run: node summary.mjs
+
       - name: Upload the test report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
