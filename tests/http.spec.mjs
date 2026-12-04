@@ -15,12 +15,18 @@ const securityHeaders = Object.fromEntries(
     }),
 );
 
-test("serves the security headers", async ({ request }) => {
-  const response = await request.get("/");
-  const headers = response.headers();
+test("serves the headers from site/_headers", async ({ request }) => {
+  const headers = (await request.get("/")).headers();
 
-  expect(Object.fromEntries(Object.keys(securityHeaders).map((name) => [name, headers[name]]))).toEqual(securityHeaders);
-  expect(headers["content-security-policy"]).toBe(contentSecurityPolicy(await response.text()));
+  for (const [name, value] of Object.entries(securityHeaders)) {
+    expect.soft(headers[name], name).toBe(value);
+  }
+});
+
+test("serves a Content-Security-Policy matching the page", async ({ request }) => {
+  const response = await request.get("/");
+
+  expect(response.headers()["content-security-policy"]).toBe(contentSecurityPolicy(await response.text()));
 });
 
 test("keeps the page under its size budget", async ({ request }) => {
