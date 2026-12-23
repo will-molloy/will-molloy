@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.3 (2026-12-23)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### 👷 CI
+* ci: list only PRs in the changelog by @will-molloy in https://github.com/will-molloy/will-molloy/pull/217
+
+
+**Full Changelog**: https://github.com/will-molloy/will-molloy/compare/v1.2.2...v1.2.3
+
 ## 1.2.2 (2026-12-04)
 
 ## What's Changed
